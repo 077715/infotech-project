@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: shadowbase-control-plane
+  datasource:
+    url: ${SHADOWBASE_DB_URL:jdbc:postgresql://localhost:55432/shadowbase}
+    username: ${SHADOWBASE_DB_USER:shadowbase}
+    password: ${SHADOWBASE_DB_PASSWORD:shadowbase_dev_password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      initialization-fail-timeout: -1
+      connection-timeout: 3000
+      maximum-pool-size: 10
+  sql:
+    init:
+      mode: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+shadowbase:
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+  docker:
+    default-postgres-image: postgres:16-alpine
+  kafka:
+    bootstrap-servers: ${SHADOWBASE_KAFKA_SERVERS:localhost:9092}
