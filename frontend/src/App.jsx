@@ -44,8 +44,7 @@ export default function App() {
               <div className="hero-kicker">Phase 1 • Control Plane Foundation</div>
               <h2 className="hero-heading">Isolated PostgreSQL Schema Migration Testing</h2>
               <p className="hero-desc">
-                ShadowBase provisions ephemeral Testcontainers databases, streams WAL changes via Debezium &amp; Apache
-                Kafka, replays realistic SQL traffic, and evaluates lock and compatibility risks before production.
+                ShadowBase demonstrates live PostgreSQL schema migration, shadow table creation and data validation. Advanced integrations are planned for future development
               </p>
             </div>
             <div className="status-badge">
