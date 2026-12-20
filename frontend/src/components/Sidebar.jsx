@@ -61,9 +61,9 @@ export default function Sidebar({ activeView, onSelectView }) {
       <div className="isolation-card">
         <div className="isolation-card-title">
           <ShieldCheck size={15} />
-          Production Guard Active
+          Local Shadow Migration
         </div>
-        All DDL tests and SQL replay runs execute inside ephemeral Testcontainers sandboxes—never against production targets.
+        Demo migrations execute on a dedicated PostgreSQL shadow table without altering the original table schema.
       </div>
     </aside>
   );

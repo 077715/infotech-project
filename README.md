@@ -46,3 +46,28 @@ Individual Internship Project
 
 Infotact Solutions
 
+
+## Live PostgreSQL Migration Demo
+
+### Implemented Features
+- React dashboard with live backend telemetry
+- Java 21 and Spring Boot REST API
+- PostgreSQL database integration
+- Isolated shadow table creation
+- Transactional schema migration
+- Row count and data consistency validation
+
+### Verified Demo Results
+- Source rows: 3
+- Shadow rows: 3
+- Data mismatches: 0
+- Source schema: unchanged
+- Shadow schema: successfully updated
+
+### Future Improvements
+- Testcontainers sandbox orchestration
+- Debezium and Kafka CDC
+- Custom SQL execution
+- Traffic replay and risk evaluation
+
+This implementation is a local migration proof of concept.
