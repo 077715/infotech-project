@@ -13,7 +13,7 @@ export default function LiveMigration() {
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/demo/migrate',
+        '/api/demo/migrate',
         { method: 'POST' }
       );
 
