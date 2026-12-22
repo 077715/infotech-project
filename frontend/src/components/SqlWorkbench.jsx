@@ -2,23 +2,25 @@ import LiveMigration from './LiveMigration';
 import Editor from '@monaco-editor/react';
 import { Code2, RotateCcw, ShieldCheck } from 'lucide-react';
 
-export const SAMPLE_MIGRATION_SQL = `-- ShadowBase Phase 1 Workbench Preview
--- Example: Zero-downtime expand-and-contract column migration (PostgreSQL)
+export const SAMPLE_MIGRATION_SQL = `-- ShadowBase SQL Workbench Preview
+-- Illustrative PostgreSQL migration (not executed by this editor)
 
 BEGIN;
 
-ALTER TABLE orders
+ALTER TABLE shadowbase_lab.shadow_orders
     ADD COLUMN IF NOT EXISTS settlement_currency VARCHAR(3) DEFAULT 'USD';
 
-CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_settlement_currency
-    ON orders (settlement_currency);
-
 COMMIT;
+
+-- Concurrent index creation must run outside an explicit transaction.
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_settlement_currency
+    ON shadowbase_lab.shadow_orders (settlement_currency);
 `;
 
 export default function SqlWorkbench({ sql, onChangeSql, onResetSql }) {
   const lineCount = sql.split('\n').length;
   const statementCount = sql
+    .replace(/^\s*--.*$/gm, '')
     .split(';')
     .map((chunk) => chunk.trim())
     .filter((chunk) => chunk.length > 0 && !chunk.startsWith('--')).length;
@@ -106,7 +108,7 @@ export default function SqlWorkbench({ sql, onChangeSql, onResetSql }) {
             color: '#64748b'
           }}>
             <ShieldCheck size={14} color="#2563eb" />
-            Sandbox execution planned for Phase 4
+            SQL preview only
           </span>
         </div>
       </div>
